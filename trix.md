@@ -2,6 +2,11 @@
 
 - [trix module](#trix-module)
 - [trix class](#trix-class)
+  * [object creation](#object-creation)
+  * [fs paths and configuration](#paths-and-configuration)
+  * [thread and process control](#processthread-creation)
+  * [often-needed general utility](#general-utility)
+  * [debugging and error handling](#displaydebug)
 
 
 
@@ -38,10 +43,7 @@ needs may be met conveniently and at optimal speeds.
 The `trix` module imports five python modules vital to its most basic
 operation:
 
-    import json, sys, time, traceback, [thread | _thread as thread]
-    
-Note that the threading module for the running version of python is
-imported into the `trix.__init__` module as `thread`.
+    import sys, time, traceback, locale, json
 
 Package modules typically import * from containing packages, so the
 modules, classes, methods, functions, and variables defined here are
@@ -63,15 +65,6 @@ Global variables defined in the trix module.
        track down bugs. This formatting of exceptions really helps.
      - If you want exceptions the old-fashioned way, set it False.
     
-    DEF_ENCODE = sys.getdefaultencoding() or 'utf_8'
-     - The default encoding for the trix package is now determined by
-       sys.getdefaultencoding(). I don't know if that method can fail,
-       but if it does, 'utf_8' is used as a backup.
-     - This change is experimental. DEF_ENCODE used to be set directly
-       to 'utf_8'. I don't expect this to cause any problems, but in
-       the event it does, I'll switch back to a hard-coded default of
-       'utf_8'.
-    
     DEF_NEWL = '\r\n'
      - The default newline sequence is CRLF.
     
@@ -90,6 +83,19 @@ Global variables defined in the trix module.
      - File path to save a debug log file when trix.Debug is set to 1.
      - Setting trix.Debug to -1 causes output to be printed.
      - Setting it to 0, the default, disables logging.
+    
+    DEF_LOCALE = ''
+     - Unless explicitly specified (which by default, it's not), the
+       default locale will be your system's default.
+    
+    DEF_ENCODE = locale.getpreferredencoding() or 'utf_8'
+     - The default encoding for the trix package is now determined by
+       locale.getpreferredencoding(). I don't know if that method can 
+       fail, but if it does, 'utf_8' is used as a backup.
+     - This change is experimental. DEF_ENCODE used to be set directly
+       to 'utf_8'. I don't expect this change to cause any problems, 
+       but in the event it does, I'll switch back to a hard-coded 
+       default of getsystemencoding() or 'utf_8'.
 
 
 
