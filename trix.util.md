@@ -137,7 +137,7 @@ px.propgrid.dbgrid('ps').select("select * from ps order by TIME desc").grid()
 ```
 
 See also:
- * [How to use DB-Grid](/how-to-use-dbgrid.md)
+ * [How to use DB-Grid](https://github.com/justworx/trix/wiki/how-to-use-dbgrid.md)
 
 
 
