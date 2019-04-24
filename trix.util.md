@@ -106,7 +106,7 @@ Most callx methods return propx obects, Eg., proplist, propstr,
 propdict, etc... These objects may be strung along from one to the
 next, providing an easy way to massage data as needed. 
 
-# more complex callx queries
+#### more complex callx queries
 
 ```python3
 
@@ -136,6 +136,8 @@ px.propgrid.dbgrid('ps').select("select * from ps order by TIME desc").grid()
 
 ```
 
+See also:
+ * [How to use DB-Grid](/how-to-use-dbgrid.md)
 
 
 
