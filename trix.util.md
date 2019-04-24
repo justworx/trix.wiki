@@ -58,6 +58,83 @@ bom.testbom(b32)
 
 
 
+## trix.util.callx
+
+The callx class facilitates the querying, manipulation, and display of data returned from os processes.
+
+Here's a simple example of the use of the `callx` class.
+
+```python3
+
+from trix import *
+ps = trix.callx("ps")
+ps.text()
+ps.text.lines()
+ps.text.lines.list()
+
+```
+
+In the example above, callx queries the (Linux) operating system for 
+a list of running processes, and gives examples of how to use the
+result, `ps`, to view and massage result data using the  `ps` object's
+methods.
+
+#### callx with trix command-line handlers
+
+Pass arguments using kwarg "cline" to easily access trix command
+line handler results.
+
+```python3
+
+from trix import *
+cx = trix.callx(cline="echo Phoo Bear!")
+cx.text()
+cx.data()
+
+```
+
+In the example above, the "echo" command line handler returns the
+text "Phoo Bear!". Calling the `cx` result object's data property as
+a method returns a list containing the (json-parsed) result of the 
+query.
+
+Most callx methods return propx obects, Eg., proplist, propstr,
+propdict, etc... These objects may be strung along from one to the
+next, providing an easy way to massage data as needed. 
+
+# more complex callx queries
+
+```python3
+
+from trix import *
+ps = trix.callx("ps")
+ps.data.lines.o
+
+trix.callx("ps -u").data.lines.o
+trix.callx("ps -u").data.lines.select(lambda x: x.split(maxsplit=10)).o
+trix.callx("ps -u").data.lines.select(lambda x: x.split(maxsplit=10)).grid()
+
+px = trix.callx("ps -aux").data.lines.select(lambda x: x.split(maxsplit=10))
+pg = px.propgrid()
+
+```
+
+The propx objects provide a powerful set of methods which, once you've
+learned their use, can really speed up the process of massaging data 
+to get just the results you need.
+
+
+```python3
+
+from trix import *
+px = trix.callx("ps -aux").data.lines.select(lambda x: x.split(maxsplit=10))
+px.propgrid.dbgrid('ps').select("select * from ps order by TIME desc").grid()
+
+```
+
+
+
+
 ## trix.util.compenc
 
 The compenc module provides classes for encoding bytes to base16, 
@@ -239,6 +316,30 @@ This module defines the `Process` class, which is created by the
 `trix.process()` classmethod, described in the `trix.md` doc file.
 
 [process classmethod](https://github.com/justworx/trix/wiki/trix#process-classmethod)
+
+
+
+
+## trix.util.propx
+
+A "propx" object is an object based on the `PropBase` class from the `trix.util.propx` package. Many object methods in the trix package return results as propx objects. The propx set of classes make manipulation and display of return values easy by providing a consistent set of methods tailored to a small set of basic data types, including list- and dict-like objects, sequences, and iterators. Other data types are wrapped in PropBase, which provides a set of methods that may be useful for analyzing or manipulating any python object.
+
+The `trix.propx()` classmethod gives you quick access to a propx wrapper when needed. These wrappers provide a huge set of filtering, manipulation, and display methods that put results at your fingertips. Even complicated result manipulations can become easy once you get the hang of using propx objects.
+
+The following set of simple examples shows some of the scope of propx usage:
+
+```python3
+import trix
+
+trix.propx([[1,2],[3,4]]).o        # the `o` property returns the wrapped value
+trix.propx([[1,2],[3,4]]).grid()   # simple display methods are all available
+trix.propx([1,2,3,4]).table(w=2) 
+trix.propx(["one","two"]).list() 
+
+trix.npath().list.grid()
+trix.callx("ps").data.grid()
+```
+
 
 
 
