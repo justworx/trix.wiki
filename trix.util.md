@@ -60,17 +60,21 @@ bom.testbom(b32)
 
 ## trix.util.callx
 
-The callx class facilitates the querying, manipulation, and display of data returned from os processes.
+The callx class facilitates the querying, manipulation, and display of
+data returned from os processes.
+
+Note that the return values for most callx methods are wrapped in a
+propx object. See [propx](#trixutilpropx)
 
 Here's a simple example of the use of the `callx` class.
 
 ```python3
 
 from trix import *
-ps = trix.callx("ps")
-ps.text()
-ps.text.lines()
-ps.text.lines.list()
+ps = trix.callx("ps") # propx: return value of system call "ps"
+ps.text()             # convert the bytes to text and return result
+ps.text.lines()       # convert to text, then splitlines
+ps.text.lines.list()  # convert to test, splitlines, then display list
 
 ```
 
