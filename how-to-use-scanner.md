@@ -58,6 +58,7 @@ The `collect` method collects all characters that match the criteria
 specified by a given callback executable. It stops on the character
 following the last match.
 
+
 ```python3
 
 #

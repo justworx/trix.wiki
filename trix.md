@@ -14,24 +14,12 @@ includes it. If not, see: <https://www.gnu.org/licenses/>.
 
  * [trix module](#trix-module)
  * [trix class](#trix-class)
- * [object creation](#object-creation)
-   - [innerpath](#innerpath-classmethod), [module](#module-classmethod), [nmodule](#nmodule-classmethod),
-     [create](#create-classmethod), [ncreate](#ncreate-classmethod), [value](#value-classmethod), 
-     [nvalue](#nvalue-classmethod)
- * [file system features](#file-system-features)
-   - [innerfpath](#innerfpath-classmethod), [npath](#npath-classmethod), [path](#path-classmethod)
- * [threads and processes](#threads-and-processes)
-   - [start](#start-classmethod), [pid](#pid-classmethod), [popen](#popen-classmethod), 
-     [process](#process-classmethod), [nprocess](#nprocess-classmethod), [callx](#callx-classmethod)
- * [config/json](#configjson-classmethod)
-   - [config](#config-classmethod), [nconfig](#nconfig-classmethod), [jconfig](#jconfig-classmethod), 
-     [jparse](#jparse-classmethod)
- * [general utility](#general-utility)
-   - [kcopy](#kcopy-classmethod), [kpop](#kpop-classmethod), [propx](#propx-classmethod), 
-     [proxify](#proxify-classmethod), [scan](#scan-classmethod)
- * [display/debug](#displaydebug)
-   - [display](#display-classmethod), [debug](#debug-classmethod), [xdata](#xdata-classmethod), 
-     [tracebk](#tracebk-classmethod), [log](#log-classmethod)
+    * [object creation](#object-creation)
+    * [file system features](#file-system-features)
+    * [threads and processes](#threads-and-processes)
+    * [config/json](#configjson-classmethod)
+    * [general utility](#general-utility)
+    * [display/debug](#displaydebug)
 
 
 
@@ -147,11 +135,22 @@ The `trix.trix` class provides general basic utility described here
 in these main areas:
 
  * [object creation](#object-creation)
- * [thread and process control](#processthread-creation)
- * [fs paths and configuration](#paths-and-configuration)
- * [often-needed general utility](#general-utility)
- * [debugging and error handling](#displaydebug)
-
+   - [innerpath](#innerpath-classmethod), [module](#module-classmethod), [nmodule](#nmodule-classmethod),
+     [create](#create-classmethod), [ncreate](#ncreate-classmethod), [value](#value-classmethod), 
+     [nvalue](#nvalue-classmethod)
+ * [file system features](#file-system-features)
+   - [innerfpath](#innerfpath-classmethod), [npath](#npath-classmethod), [path](#path-classmethod)
+ * [threads and processes](#threads-and-processes)
+   - [start](#start-classmethod), [pid](#pid-classmethod), [popen](#popen-classmethod), 
+     [process](#process-classmethod), [nprocess](#nprocess-classmethod), [callx](#callx-classmethod)
+ * [config/json](#configjson-classmethod)
+   - [config](#config-classmethod), [nconfig](#nconfig-classmethod), [jconfig](#jconfig-classmethod), 
+     [jparse](#jparse-classmethod)
+ * [general utility](#general-utility)
+   - [kcopy](#kcopy-classmethod), [kpop](#kpop-classmethod), [propx](#propx-classmethod), 
+     [proxify](#proxify-classmethod), [scan](#scan-classmethod)
+ * [display/debug](#displaydebug)
+   - [display](#display-classmethod), [debug](#debug-classmethod), [xdata](#xdata-classmethod), 
 
 
 
