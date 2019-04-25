@@ -15,9 +15,9 @@ includes it. If not, see: <https://www.gnu.org/licenses/>.
  * [trix module](#trix-module)
  * [trix class](#trix-class)
  * [object creation](#object-creation)
-   - [innerpath](#innerpath), [module](#module), [nmodule](#nmodule),
-     [create](#create), [ncreate](#ncreate), [value](#value), 
-     [nvalue](#nvalue)
+   - [innerpath](#innerpath-classmethod), [module](#module-classmethod), [nmodule](#nmodule-classmethod),
+     [create](#create-classmethod), [ncreate](#ncreate-classmethod), [value](#value-classmethod), 
+     [nvalue](#nvalue-classmethod)
  * [file system features](#file-system-features)
    - [innerfpath](#innerfpath), [npath](#npath), [path](#path)
  * [threads and processes](#threads-and-processes)
