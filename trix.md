@@ -1,19 +1,8 @@
 
-
-- [trix module](#trix-module)
-- [trix class](#trix-class)
-  * [object creation](#object-creation)
-  * [fs paths and configuration](#paths-and-configuration)
-  * [thread and process control](#processthread-creation)
-  * [often-needed general utility](#general-utility)
-  * [debugging and error handling](#displaydebug)
-
-
-
 # trix
 
 The `trix` package is a python programming library. It has been 
-tested in python versions 2.7.12 and 3.5.2 on a linux operating
+tested in python versions 2.7.12 and 3.6.7 on a linux operating
 system.
 
 The package is released under the GNU Affero General Public License. 
@@ -21,6 +10,36 @@ Please be sure you understand the license agreement before using this
 software. You should have received a copy of the GNU Affero General 
 Public License along with the `trix` python package or software that 
 includes it. If not, see: <https://www.gnu.org/licenses/>.
+
+
+    [trix module](#trix-module)
+    [trix class](#trix-class)
+    
+    [object creation](#object-creation)
+     - [innerpath](#innerpath), [module](#module), [nmodule](#nmodule),
+       [create](#create), [ncreate](#ncreate), [value](#value), 
+       [nvalue](#nvalue)
+    
+    [file system features](#file-system-features)
+     - [innerfpath](#innerfpath), [npath](#npath), [path](#path)
+    
+    [threads and processes](#threads-and-processes)
+     - [start](#start), [pid](#pid), [popen](#popen), 
+       [process](#process), [nprocess](#nprocess), [callx](#callx)
+    
+    [config/json](#configjson)
+     - [config](#config), [nconfig](#nconfig), [jconfig](#jconfig), 
+       [jparse](#jparse)
+    
+    [general utility](#general-utility)
+     - [kcopy](#kcopy), [kpop](#kpop), [propx](#propx), 
+       [proxify](#proxify), [scan](#scan)
+    
+    [display/debug](#displaydebug)
+     - [display](#display), [debug](#debug), [xdata](#xdata), 
+       [tracebk](#tracebk), [log](#log)
+
+
 
 
 
@@ -416,7 +435,95 @@ trix.nvalue("util.compenc.b64", "decode")(b'SGVsbG8sIFdvcmxkIQ==')
 
 
 
-#### process/thread creation
+
+
+
+
+
+
+#### file system features
+
+Easy access to files and directories.
+
+
+
+##### path classmethod
+
+    @classmethod
+    def path(cls, *a, **k):
+
+Return a new `fs.Path` object with given args and kwargs, providing 
+access to nearly all the functionality of the `fs` package.
+
+```python3
+import trix
+f = trix.path("test.txt", affirm='touch').wrapper()
+t = f.read()
+if not t:
+  f.write('Let There Be Text!\n')
+
+r = trix.path("test.txt").reader()
+print(r.readline())
+```
+
+    >>> f = trix.path("test.txt", affirm='touch').wrapper()
+    >>> t = f.read()
+    >>> if not t:
+    ...   f.write('Let There Be Text!\n')
+    ... 
+    >>> r = trix.path("test.txt").reader()
+    >>> print(r.readline())
+    b'Let There Be Text!\n'
+    >>> 
+
+
+
+##### npath classmethod
+
+	@classmethod
+	def npath(cls, innerFPath=None, *a, **k):
+
+Return an fs.Path for a file-system object within the trix 
+directory.
+
+    >>> e = 'UTF_8'
+    >>> r = trix.npath("app/config/app.conf").reader(encoding=e)
+    >>> r.readline()
+
+
+
+##### innerfpath classmethod
+
+	@classmethod
+	def innerfpath(cls, innerFPath=None):
+
+Use the innerfpath to specify a file path within the trix package.
+
+    # find the full path to trix/app/config 
+    print(trix.innerfpath("trix/app/config"))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#### threads and processes
+
+Classmethods used to start, handle, identify, and stop threads and/or
+external processes.
+
 
 
 ##### start classmethod
@@ -556,65 +663,25 @@ p.stop()
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### paths and configuration
 
 Classmethods typically used for path and file access.
 
-
-##### path classmethod
-
-    @classmethod
-    def path(cls, *a, **k):
-
-Return a new `fs.Path` object with given args and kwargs, providing 
-access to nearly all the functionality of the `fs` package.
-
-```python3
-import trix
-f = trix.path("test.txt", affirm='touch').wrapper()
-t = f.read()
-if not t:
-  f.write('Let There Be Text!\n')
-
-r = trix.path("test.txt").reader()
-print(r.readline())
-```
-
-    >>> f = trix.path("test.txt", affirm='touch').wrapper()
-    >>> t = f.read()
-    >>> if not t:
-    ...   f.write('Let There Be Text!\n')
-    ... 
-    >>> r = trix.path("test.txt").reader()
-    >>> print(r.readline())
-    b'Let There Be Text!\n'
-    >>> 
-
-
-
-##### npath classmethod
-
-	@classmethod
-	def npath(cls, innerFPath=None, *a, **k):
-
-Return an fs.Path for a file-system object within the trix 
-directory.
-
-    >>> e = 'UTF_8'
-    >>> r = trix.npath("app/config/app.conf").reader(encoding=e)
-    >>> r.readline()
-
-
-
-##### innerfpath classmethod
-
-	@classmethod
-	def innerfpath(cls, innerFPath=None):
-
-Use the innerfpath to specify a file path within the trix package.
-
-    # find the full path to trix/app/config 
-    print(trix.innerfpath("trix/app/config"))
 
 
 
@@ -688,6 +755,20 @@ Parse json to object.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### general utility
 
 Classmethods generally used for a variety of utility purposes.
@@ -749,6 +830,19 @@ d1
     {'e': 'mc2', 'd': 'light'}
     >>> d1
     {'b': 9, 'c': 4, 'a': 1}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
