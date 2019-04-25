@@ -12,30 +12,24 @@ Public License along with the `trix` python package or software that
 includes it. If not, see: <https://www.gnu.org/licenses/>.
 
 
-  [trix module](#trix-module)
-  [trix class](#trix-class)
-  
-  [object creation](#object-creation)
+ * [trix module](#trix-module)
+ * [trix class](#trix-class)
+ * [object creation](#object-creation)
    - [innerpath](#innerpath), [module](#module), [nmodule](#nmodule),
      [create](#create), [ncreate](#ncreate), [value](#value), 
      [nvalue](#nvalue)
-  
-  [file system features](#file-system-features)
+ * [file system features](#file-system-features)
    - [innerfpath](#innerfpath), [npath](#npath), [path](#path)
-  
-  [threads and processes](#threads-and-processes)
+ * [threads and processes](#threads-and-processes)
    - [start](#start), [pid](#pid), [popen](#popen), 
      [process](#process), [nprocess](#nprocess), [callx](#callx)
-  
-  [config/json](#configjson)
+ * [config/json](#configjson)
    - [config](#config), [nconfig](#nconfig), [jconfig](#jconfig), 
      [jparse](#jparse)
-  
-  [general utility](#general-utility)
+ * [general utility](#general-utility)
    - [kcopy](#kcopy), [kpop](#kpop), [propx](#propx), 
      [proxify](#proxify), [scan](#scan)
-  
-  [display/debug](#displaydebug)
+ * [display/debug](#displaydebug)
    - [display](#display), [debug](#debug), [xdata](#xdata), 
      [tracebk](#tracebk), [log](#log)
 
