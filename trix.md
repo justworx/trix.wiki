@@ -143,7 +143,7 @@ in these main areas:
  * [threads and processes](#threads-and-processes)
    - [start](#start-classmethod), [pid](#pid-classmethod), [popen](#popen-classmethod), 
      [process](#process-classmethod), [nprocess](#nprocess-classmethod), [callx](#callx-classmethod)
- * [config/json](#configjson-classmethod)
+ * [paths and configuration](#paths-and-configuration)
    - [config](#config-classmethod), [nconfig](#nconfig-classmethod), [jconfig](#jconfig-classmethod), 
      [jparse](#jparse-classmethod)
  * [general utility](#general-utility)
