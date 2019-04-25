@@ -17,7 +17,7 @@ includes it. If not, see: <https://www.gnu.org/licenses/>.
     * [object creation](#object-creation)
     * [file system features](#file-system-features)
     * [threads and processes](#threads-and-processes)
-    * [config/json](#configjson-classmethod)
+    * [paths and configuration](#paths-and-configuration)
     * [general utility](#general-utility)
     * [display/debug](#displaydebug)
 
