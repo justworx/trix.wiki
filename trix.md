@@ -19,19 +19,19 @@ includes it. If not, see: <https://www.gnu.org/licenses/>.
      [create](#create-classmethod), [ncreate](#ncreate-classmethod), [value](#value-classmethod), 
      [nvalue](#nvalue-classmethod)
  * [file system features](#file-system-features)
-   - [innerfpath](#innerfpath), [npath](#npath), [path](#path)
+   - [innerfpath](#innerfpath-classmethod), [npath](#npath-classmethod), [path](#path-classmethod)
  * [threads and processes](#threads-and-processes)
-   - [start](#start), [pid](#pid), [popen](#popen), 
-     [process](#process), [nprocess](#nprocess), [callx](#callx)
- * [config/json](#configjson)
-   - [config](#config), [nconfig](#nconfig), [jconfig](#jconfig), 
-     [jparse](#jparse)
+   - [start](#start-classmethod), [pid](#pid-classmethod), [popen](#popen-classmethod), 
+     [process](#process-classmethod), [nprocess](#nprocess-classmethod), [callx](#callx-classmethod)
+ * [config/json](#configjson-classmethod)
+   - [config](#config-classmethod), [nconfig](#nconfig-classmethod), [jconfig](#jconfig-classmethod), 
+     [jparse](#jparse-classmethod)
  * [general utility](#general-utility)
-   - [kcopy](#kcopy), [kpop](#kpop), [propx](#propx), 
-     [proxify](#proxify), [scan](#scan)
+   - [kcopy](#kcopy-classmethod), [kpop](#kpop-classmethod), [propx](#propx-classmethod), 
+     [proxify](#proxify-classmethod), [scan](#scan-classmethod)
  * [display/debug](#displaydebug)
-   - [display](#display), [debug](#debug), [xdata](#xdata), 
-     [tracebk](#tracebk), [log](#log)
+   - [display](#display-classmethod), [debug](#debug-classmethod), [xdata](#xdata-classmethod), 
+     [tracebk](#tracebk-classmethod), [log](#log-classmethod)
 
 
 
