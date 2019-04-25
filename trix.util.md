@@ -326,6 +326,8 @@ This module defines the `Process` class, which is created by the
 
 
 
+
+
 ## trix.util.propx
 
 A "propx" object is an object based on the `PropBase` class from the `trix.util.propx` package. Many object methods in the trix package return results as propx objects. The propx set of classes make manipulation and display of return values easy by providing a consistent set of methods tailored to a small set of basic data types, including list- and dict-like objects, sequences, and iterators. Other data types are wrapped in PropBase, which provides a set of methods that may be useful for analyzing or manipulating any python object.
@@ -345,6 +347,10 @@ trix.propx(["one","two"]).list()
 trix.npath().list.grid()
 trix.callx("ps").data.grid()
 ```
+
+See [How to use propx](/how-to-use-propx) - currently under construction -
+for more details.
+
 
 
 

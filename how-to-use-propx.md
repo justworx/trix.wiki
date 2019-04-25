@@ -1,0 +1,146 @@
+
+# propx
+
+The propx set of classes wrap objects in such a way as to provide
+convenient, consistent access to methods that might be useful for
+manipulation and/or display of the given data.
+
+All propx objects are based on the `propbase`, from `trix.util.propx`,
+giving any propx object access to a basic set of methods and
+properties. 
+
+Pass any object to the `trix.propx()` classmethod.
+
+```python3
+import trix
+px = trix.propx([1,2,3])
+
+```
+
+The returned value is fitted to a `propbase` subclass that best 
+matches its type. Eg., given a list, `trix.propx()` will return a
+`proplist` object.
+
+Currently, the following propx types exist:
+ * propbase - basic features usable by most, if not all, types
+ * propiter - filters and other iteration-related methods
+ * propseq  - pretty much just a propiter
+ * proplist - pretty much just a propseq
+ * propgrid (defined in proplist)
+ 
+
+
+#### propbase
+
+The propbase class defines the following data descriptor properties:
+
+ * o - the object held by the propbase constructor.
+ * a - any args given to the propbase constructor.
+ * k - any keyword args given to the propbase constructor.
+ * T - the type of the resulting propbase object - one of the types
+       listed above, eg., propiter, propgrid, etc...
+ * To - The type of property `self.o`.
+
+
+Here we should note: Some situations require that the propx object
+create its held value (`o`) sometime after the propx object itself 
+has been created. In such cases, `self.o` will not be created until 
+first call to one of the properties listed above. This is handled
+transparently, and there's no need to do anything about it unless you
+intend to create your own propbase subclasses.
+
+
+The propbase class defines the following callable properties and
+methods:
+
+
+###### jparse
+
+The `propbase.jparse` property returns a propx object that results 
+from JSON text having been parsed. Eg, If the json represents a list,
+the result will be a `proplist` object containing a python list as
+it's (self.o) value.
+
+```python3
+trix.propx("[1,2,3]")            # <trix/propstr str len=7>
+trix.propx("[1,2,3]").jparse     # <trix/proplist list len=3>
+trix.propx("[1,2,3]").jparse.o   # [1, 2, 3]
+
+```
+
+Note the progression in the three examples above. The first line,
+`trix.propx("[1,2,3]")`, returns a `propstr` object that actually
+contains the text "[1,2,3]". In the second line, the `jparse` property
+returns a new propx object - the `proplist` containing the parsed
+result of the JSON text. Finally, line three returns the real result
+we'd be looking for: the object represented by the original text.
+
+The examples in this document proceed in a similar manner, attempting
+to demonstrate this same sort of progression. Hopefully, this will
+make the process of learning to use the propx objects easier.
+
+
+
+
+###### display
+
+Display `self.o` using the trix.display() method. Default params 
+`f='JDisplay'` means a human-readable json structure is displayed by 
+default, but accepts any parameter set as `trix.display()`.
+
+```python3
+trix.propx("[1,2, 3]").display()                    # "1,2, 3"
+trix.propx("[1,2, 3]").jparse.display(f='JCompact') # [1,2,3]
+
+```
+
+
+
+
+###### json and jcompact
+
+Convert `self.o` to json text.
+
+```python3
+trix.propx([1,2,3]).json()     # '[1, 2, 3]'
+trix.propx([1,2,3]).jcompact() # '[1,2,3]'
+
+```
+
+The `json()` method will accept format parameters, Eg., f="JDisplay",
+for any case in which you might want either compact or display style
+strings of json.
+
+
+```python3
+trix.propx([1,2,3]).json(f="JCompact")   # '[1,2,3]'
+
+```
+
+
+
+
+###### param, cursor, and pdq
+
+The Param, Cursor, and `pdq.Query` objects may be of use in many
+situations. These classes accept most (if not all) data types and,
+for those who appreciate their qualities, can be a really helpful
+tool.
+
+Return values are of the class specified (or pdq.Query, in the case 
+of pdq), so these would be terminal values, with regard to chaining
+calls.
+
+```
+c = trix.propx([1,2,3]).cursor(use=lambda p: p.v>1)
+c.fetch() # 2
+c.fetch() # 3
+
+```
+
+For reference, see:
+ * [How to use Cursor](/how-to-use-cursor)
+ * [
+
+
+

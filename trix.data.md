@@ -28,6 +28,8 @@ not provided by python's `unicodedata` module. See
 [How to use a database](https://github.com/justworx/trix/wiki/how-to-use-database)
 
 
+
+
 #### Chain, Param, and, Cursor
 
 The `Cursor` objects' main task is to step through python data 
@@ -39,6 +41,8 @@ or index `i` is passed as the argument to these callback functions.
 The `Param` class methods come in two layers - those that return
 `self` and those that return other calculated values. Param's base
 class, `Chain`, handles the former. 
+
+
 
 
 ###### Chain
@@ -60,25 +64,27 @@ c.split().call(c.v.insert, 2, 'NOT').join().v
 ```
 
 
+
 ###### Param
 
 The `Param` methods return calculated values rather than setting 
 `self.v`. Param objects include a `__getitem__` method which may be  
 used when their values are dict-like or list-like, comparison 
 and constants (true and false), evaluation methods such as `len()`,
-a list merging `merge` method that handles either append or insert
-(as is appropriate to the given args), and a `fn` method that executes
-the given callable and returns the result.
+and other methods that facilitate the return of a True or False value
+that determines whether the current item is to be included in the
+result set.
 
 ```python
 from trix.data.param import *
 p = Param([[1,2,3],[4,5,6]])
-p.merge([[7,8,9],[10,11,12]])
-p.merge(["Lucky Thirteen!"])
+p.v.extend([[7,8,9],[10,11,12]])
+p.v.append(["Lucky Thirteen!"])
 
 p.len()
 
 ```
+
 
 
 ###### Cursor
@@ -100,7 +106,7 @@ from trix.data.cursor import *
 c = Cursor([['1','2'], ['3','4']], use=lambda p: p.join())
 print (c.fetch())
 c.fetch()
-
+pff
 ```
 
 For more information and examples, please see
@@ -289,147 +295,9 @@ help(charinfo)
 
 ```
 
-See also, 
-[How to use udata.query - charinfo](https://github.com/justworx/trix/wiki/how-to-query-udata#charinfo)
-
-
-
-
-###### scanning characters
-
-The `charinfo` class provides the property `c`, which returns the 
-current character.
-
-
-
-
-###### callback selection
-
-The root of the `Scanner` class functionality is in methods that rely
-on callback functions to scan through characters. There are a variety
-of convenience methods that make use of the methods described here.
-
-The `ignore` method bypasses all characters that match the criteria
-specified by a given callback executable. It stops on the character
-following the last match.
-
-The `collect` method collects all characters that match the criteria
-specified by a given callback executable. It stops on the character
-following the last match.
-
-```python3
-
-#
-# test Scanner.collect / StopIteration
-#
-
-# import and create a scanner
-from trix.x.scan import *
-s = Scanner("Abc 123")
-
-# show that the first character is 'A'
-s.char
-
-# show that collecting numeric characters returns '' and does not 
-# advance the pointer (because the current character is not numeric).
-s.collect(lambda ci: ci.numeric)
-s.char
-
-# show that collecting alpha characters does advance the pointer - it
-# ends up on a ' ' space (the space directly after the previous alpha
-# character).
-s.collect(lambda ci: ci.alpha)
-s.char
-
-# move forward past the space and check the next character
-s.cc
-s.char
-
-# now collect the numeric characters (starting on the 
-# current character '1'...
-s.collect(lambda ci: ci.numeric)
-
-# check eof (it's True now)
-s.eof
-
-# show that since we've reached the end of data, calling
-# self.char (or in fact any methond) raises an exception.
-s.char
-
-
-#
-# Test Scanner.ignore / StopIteration
-#
-
-# import and create a scanner
-from trix.x.scan import *
-s = Scanner("Abc 123")
-
-# show that ignore will move past specified characters and will
-# leave the pointer on the next ' ' space.
-s.ignore(lambda ci: ci.alpha)
-s.char
-
-# show that ignoring spaces leaves the pointer on the '1'
-s.ignore(lambda ci: ci.space)
-s.char
-
-# show that ignoring all the characters to the end does NOT
-# cause StopIteration...
-s.ignore(lambda ci: ci.numeric)
-
-# check eof (it's True now)
-s.eof
-
-# Requesting data after the last character does raise StopIteration.
-s.char
-
-```
-
-
-
-
-###### complex methods
-
-The `scanbidi` and `split` methods provide more complicated scans
-that rely on the scanning callbacks (and some of their wrappers) but
-don't fall under either category.
-
-The `scanbidi` method must start on a character that is either a
-quotation mark or a bidirectional character such as brackets or
-braces - something that has a beginning and an end - otherwise it
-will return None. The method ignores spaces and captures the entire
-segment of text, ending at the closing bracket or quote. It accounts
-for embedded brackets of the same character, only stopping when the
-opening bracket is closed.
-
-```
-Scanner('["Test", {"hello": "world"}]').scanbidi()
-```
-
-
-The `split` method uses `scanbidi` to capture bracketed or quoted
-sections of text so as to split text into the correct list, rather
-than relying only on some character to delimit items.
-
-```
-Scanner('["Test", {"hello": "world"}]').split()
-```
-
-
-
-
-###### cover methods
-
-Cover methods include:
- * passend()   # continue past lineends to the start of next line
- * passwhite() # pass all whitespace, stopping on next non-white char
- 
- * scandigits  # collect all numeric digits (from any unicode block!)
- * scanid      # collect a series of identifier digits
- * scanto      # scan to the given character; stop on following char
- * scantoc     # scan to the next character that matches self.char
-
+See also:
+ * [How to use Scanner](/how-to-use-scanner)
+ * [How to use udata.query - charinfo](https://github.com/justworx/trix/wiki/how-to-query-udata#charinfo)
 
 
 

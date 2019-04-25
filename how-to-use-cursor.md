@@ -28,8 +28,8 @@ from trix.data.cursor import *
 
 c = Cursor([['1','2'], ['3','4']]) # create a cursor object
 
-c.fetch() # fetch items
-c.fetch()
+c.fetch() # ['1','2']
+c.fetch() # ['3','4']
 
 ```
 

@@ -676,8 +676,13 @@ See `trix.util.callx` for usage details.
 		
 		```
 
+The `callx` class provides high-level functionality using the features
+of a combination of rather complicated classes. 
 
-
+For reference:
+ * [`trix.util.propx`](/trix.util#propx)
+ * [How to use propx](/how-to-use-propx)
+ * [How to use dbgrid](/how-to-use-dbgrid)
 
 
 
