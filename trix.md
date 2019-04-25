@@ -753,10 +753,11 @@ NOTES:
  * Be careful that your default filepath is not unintentionally
    set to the same path as the `filepath` argument, or your
    original default file may be overwritten.
-	
-    >>> jc = trix.jconfig("trix/app/config/app.conf")
-    >>> print (jc.config)
 
+```python3
+jc = trix.jconfig("trix/app/config/app.conf")
+print (jc.config)
+```
 
 
 ##### jparse classmethod
@@ -766,9 +767,10 @@ NOTES:
 
 Parse json to object.
 
-    >>> trix.jparse('{"a": 1, "b": 9, "c": 4}')
+```python3
+trix.jparse('{"a": 1, "b": 9, "c": 4}')
 
-
+```
 
 
 
