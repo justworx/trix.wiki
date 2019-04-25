@@ -661,6 +661,23 @@ p.stop()
 
 
 
+##### callx classmethod
+
+    @classmethod
+		def callx (cls, cmd=None, **k):
+
+Returns a new `trix.util.callx` object created by the given commands.
+See `trix.util.callx` for usage details.
+
+		```python3
+		from trix import *
+		px = trix.callx("ps -aux").data.lines.select(lambda x: x.split(maxsplit=10))
+		px.propgrid.dbgrid('ps').select("select * from ps order by TIME desc").grid()
+		
+		```
+
+
+
 
 
 
