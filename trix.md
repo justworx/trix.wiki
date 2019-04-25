@@ -883,7 +883,7 @@ Return a propx for given args/kwargs.
 
     >>> return trix.ncreate("util.propx.propx", *a, **k)
 
-See also: [How to use propx](/how-to-use-propx)
+See also: [How to use propx](how-to-use-propx)
 
 
 
