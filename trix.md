@@ -853,9 +853,58 @@ d1
 
 
 
+##### proxify classmethod
+
+    @classmethod
+    def proxify(cls, obj):
+
+Return a proxy for `obj`. If `obj` is already a proxy, returns
+the proxy `obj` itself.
+
+```python3
+def test(): print("Testing 1 2 3");
+prxy = trix.proxify(test)
+prxy()
+trix.proxify(prxy)
+
+```
 
 
 
+
+
+##### propx classmethod
+	
+	
+    @classmethod
+    def propx(cls, *a, **k):
+
+Return a propx for given args/kwargs.
+
+    >>> return trix.ncreate("util.propx.propx", *a, **k)
+
+See also: [How to use propx](/how-to-use-propx)
+
+
+
+
+
+
+
+##### scan classmethod
+	
+	@classmethod
+	def scan(cls, *a, **k):
+
+Returns a scanner created with given args/kwargs.
+		
+```
+trix.scan('[1,2,3] frog {"x":"stream"}').split()
+trix.scan('A_b.c').r.rsplits('_.')
+
+```
+
+See also: [How to use Scanner](/how-to-use-scanner)
 
 
 
