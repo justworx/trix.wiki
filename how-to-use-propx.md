@@ -140,7 +140,90 @@ c.fetch() # 3
 
 For reference, see:
  * [How to use Cursor](/how-to-use-cursor)
- * [
 
+
+
+
+#### propiter
+
+The `propiter` class provides rudimentary methods used by `propseq`,
+`propstr`, `proplist`, and even `propdict` to some degree. The basis
+of `propiter` is a set of methods that manipulate or filter the items
+of any iterable object.
+
+
+
+###### property - gen
+
+Returns a generator for `self.o`.
+
+```python3
+import trix
+g = trix.propx(iter([1,2,3])).gen
+for x in g:
+  print(x)
+
+```
+
+
+
+###### property - sorted
+
+Return a proplist with sorted content.
+
+```python3
+import trix
+trix.propx(iter([1,3,2])).sorted.o
+
+```
+
+
+
+###### property - reversed
+
+Return a proplist with reversed content.
+
+```python3
+import trix
+list(trix.propx(iter([5,4,9])).sorted.reversed.o)
+
+```
+
+
+
+###### each()
+
+Perform some action on each item.
+
+```python3
+import trix
+trix.propx(iter([1,2,3])).each(lambda p: p.output(p.v))
+
+```
+
+
+
+# under construction... more to come!
+
+
+
+
+
+#### propseq
+
+
+
+
+#### propstr
+
+
+
+
+#### proplist
+
+
+
+
+#### propdict
 
 
