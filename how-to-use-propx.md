@@ -218,7 +218,7 @@ list(trix.propx(iter([5,4,9])).sorted.reversed.o)
 
 ###### each()
 
-Perform some action on each item.
+Perform some action on each item. The `each` method will receive a `Param` object containing the propx `o` object, so in the example below `p.v` is the same as the `propx.o` value.
 
 ```python3
 import trix
@@ -229,15 +229,15 @@ trix.propx(iter([1,2,3])).each(lambda p: p.output(p.v))
 
 ###### select()
 
-Create a new propx object by selecting "this" propiter's items, 
-potentially altering each.
+Create a new propx object by selecting "this" propiter's items, potentially altering each. The argument `o` in the example below represents the value of each item contained in the propx object's `self.o` value, stored in a data `Param` object.
 
 ```python3
-import trix
-p = trix.propx(iter([1,2,3]))
-q = p.select(lambda o: o.set(o.v * 9))
-p.o
-q.o
+import trix 
+p = trix.propx(iter([1,2,3]))          # create a propiter for list [1,2,3]
+q = p.select(lambda p: p.set(p.v * 9)) # select to a new propx object `q`
+list(p.o)                              # p.o remains unchanged
+list(q.o)                              # q.o is an altered (*9) copy
+
 ```
 
 It's important to note here that while object `p` is a propiter, the
@@ -288,15 +288,15 @@ The remaining propiter methods cover functions from itertools and a
 few other useful filtering/selection functions.
 
 The `map` and `zip` methods require calling conventions of python3,
-regardless of whether you're using python 2.7 or 3.x, so as to insure
-consistency in code and (more importantly) behavior across the 
+regardless of whether you're using python 2.7.x or 3.x.x, so as to 
+insure consistency in code and (more importantly) behavior across the 
 supported python versions.
 
 The remaining methods cover a selection of useful itertools functions.
 Each requires either a set of arguments consistent with the required
 arguments of the itertools function of matching name. However, the
 argument order for propiter may not match that of the corresponding
-itertools functions: The `propiter` filter methods always require that
+itertools functions: The `propiter` filter methods *always* require that
 the callable or value required by the corresponding itertools function
 come first. Any iterable argument required by the corresponding itertools
 function will default to `self.o`, so in most cases only a callable is
@@ -308,7 +308,7 @@ Available itertools functions are:
     map, zip, filter, filterfalse, chain, cycle, dropwhile,
     permutations, starmap, and takewhile.
     
-When running python3, the `itertools.accumulate` is also availabe.
+When running python3, the `itertools.accumulate` is also available.
 
 Other filtering methods (not of itertools) include:
 
@@ -367,7 +367,7 @@ Note, there are a lot of potential additions to this class that will
 
 #### proplist and propgrid
 
-Everything `proplist` currently does is handled by superclasses, so
+Everything `proplist` currently does is handled by super classes, so
 it's pretty much just a placeholder; It's what gets created when the 
 given object `o` is a list.
 
@@ -449,6 +449,12 @@ import trix
 trix.npath().list.propgrid.dbgrid("x")("select * from x order by type,name").grid()
 
 ```
+In this example, trix.npath() provides the `fs.Path` object, which provides the `list`
+property, which returns a `proplist` object that gives access to the dbgrid constructor,
+which allows a execution of a query to sort the data then returns itself (the propgrid),
+so that you can call the `grid()` display method.
+
+Very simple, very easy!
 
 
 
