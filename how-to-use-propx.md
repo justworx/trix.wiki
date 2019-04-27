@@ -330,9 +330,9 @@ information.
 #### propseq
 
 The `propseq` class adjusts certain methods from `propiter` making 
-them more suitable to subclasses. The __repr__ method is appended 
-with a length specifier; __setitem__ is added as a method and the
-__getitem__, sorted, and reversed methods are adjusted so that return
+them more suitable to subclasses. The `__repr__` method is appended 
+with a length specifier; `__setitem__` is added as a method and the
+`__getitem__`, sorted, and reversed methods are adjusted so that return
 values and internal types are appropriate to the class.
 
 
@@ -475,7 +475,7 @@ to `propx()`, so that's a start.
 
 Use the `keys()` method to get the dict keys as a list.
 
-There's also a __getitem__ and __setitem__. I'll try to fill it out
+There's also a `__getitem__` and `__setitem__`. I'll try to fill it out
 as time permits.
 
 
