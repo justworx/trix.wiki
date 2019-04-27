@@ -35,12 +35,19 @@ Currently, the following propx types exist:
 Here's the inheritance hierarchy:
 
     propbase
+     |_propdict
      |_propiter
-        |_propdict
         |_propseq
            |_propstr
            |_proplist
               |_propgrid
+
+
+
+
+
+
+
 
 
 #### propbase
@@ -65,6 +72,7 @@ intend to create your own propbase subclasses.
 
 The propbase class defines the following callable properties and
 methods:
+
 
 
 ###### jparse
@@ -94,7 +102,6 @@ make the process of learning to use the propx objects easier.
 
 
 
-
 ###### display
 
 Display `self.o` using the trix.display() method. Default params 
@@ -106,7 +113,6 @@ trix.propx("[1,2, 3]").display()                    # "1,2, 3"
 trix.propx("[1,2, 3]").jparse.display(f='JCompact') # [1,2,3]
 
 ```
-
 
 
 
@@ -132,7 +138,6 @@ trix.propx([1,2,3]).json(f="JCompact")   # '[1,2,3]'
 
 
 
-
 ###### param, cursor, and pdq
 
 The Param, Cursor, and `pdq.Query` objects may be of use in many
@@ -153,6 +158,13 @@ c.fetch() # 3
 
 For reference, see:
  * [How to use Cursor](/how-to-use-cursor)
+
+
+
+
+
+
+
 
 
 
@@ -309,21 +321,160 @@ information.
 
 
 
+
+
+
+
+
+
 #### propseq
+
+The `propseq` class adjusts certain methods from `propiter` making 
+them more suitable to subclasses. The __repr__ method is appended 
+with a length specifier; __setitem__ is added as a method and the
+__getitem__, sorted, and reversed methods are adjusted so that return
+values and internal types are appropriate to the class.
+
+
+
+
+
+
+
 
 
 
 
 #### propstr
 
+The propstr class adds a `lines` property that returns split string 
+lines, and a (terminal) `scan` method that returns a data module
+`Scanner` object loaded with the current text.
+
+Note, there are a lot of potential additions to this class that will
+(hopefully) come in time.
 
 
 
-#### proplist
+
+
+
+
+
+
+
+
+
+#### proplist and propgrid
+
+Everything `proplist` currently does is handled by superclasses, so
+it's pretty much just a placeholder; It's what gets created when the 
+given object `o` is a list.
+
+However, the propgrid class provides some really cool features that
+are well worth discovering.
+
+The `propgrid` class overrides certain `propbase` methods so as to
+separate what might potentially be the "header" in a grid from the
+data portion of the grid. The additional keyword argument "header"
+may be passed to the `propgrid` constructor so as to specify the
+proper set of column headings when a list consisting purely of data
+items is passed as the constructor argument `o`. When the "header"
+kwarg is not provided, the first row in the list is taken as the
+list of column headings.
+
+Additional properties `header` (and it's alias `h`) are generated
+in either case, and the `has_header` property (alias `hh`) specifies
+whether the first column consits of column headings. These properties, 
+howerver, are useful only internally (and for debugging cases where 
+the result you get is maybe not as expected).
+
+The `propgrid` class also overrides the `propiter` implementation of
+the `gen` property so as to include the column heading row. Be sure
+to exclude the first item in cases where you want only the rows of
+data.
+
+The real reason for the propgrid class is to implement the `grid` and
+`dbgrid` methods.
+
+
+
+
+###### grid method
+
+The `propgrid.grid` method displays data in a tabular format using 
+the `fmt.Grid` class to present a grid within in terminal. Of course,
+results may vary depending on the width of the data and the width of
+the terminal. However, it can be a fairly useful tool for examining
+data grids of appropriate width.
+
+I plan also to create a Screen object that will provide a better 
+presentation in the terminal, though it may take a while for me to 
+figure out all the required "curses" concepts.
+
+```python3
+import trix
+trix.npath().list.grid()
+
+```
+
+
+
+
+###### dbgrid method
+
+The `propgrid.dbgrid()` method allows us to massage dbgrid data in a
+temporary sqlite3 table before presentation.
+
+
+```python3
+
+import trix
+p = trix.npath()        # get the path to the trix directory
+pl = p.list             # get the directory listing
+pg = pl.propgrid        # create a propgrid object from the listing
+tt = pg.dbgrid("list")  # create a temp table "list" with the listing
+
+r = tt("select * from list order by type, name") # reorder the rows
+r.grid()                                         # display the data
+
+```
+
+It should be pretty easy to see how much fun this is going to be once
+you get the hang of it. Here's the whole of the above done using a
+minimum of lines:
+
+```
+import trix
+trix.npath().list.propgrid.dbgrid("x")("select * from x order by type,name").grid()
+
+```
+
+
+
+
+
 
 
 
 
 #### propdict
+
+The `propdict` class is pretty minimal at the moment. I suppose there
+are tons of useful features that could be added - I just haven't had
+time to think of them yet.
+
+Meanwhile, it does cover cases in which a dict-like object is passed
+to `propx()`, so that's a start.
+
+Use the `keys()` method to get the dict keys as a list.
+
+There's also a __getitem__ and __setitem__. I'll try to fill it out
+as time permits.
+
+
+
+
+
 
 
