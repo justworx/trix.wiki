@@ -25,9 +25,12 @@ Currently, the following propx types exist:
  * propbase - basic features usable by most, if not all, types
  * propiter - filters and other iteration-related methods
  * propseq  - pretty much just a propiter
- * proplist - pretty much just a propseq
- * propgrid (defined in proplist)
- 
+ * propstr  - covers string-related methods, conversions
+ * proplist - exactly just a propseq
+ * propgrid - defined in proplist; represents a list of lists of
+              equal length.
+ * propdict - covers a few (very few) dict methods
+
 
 
 #### propbase
@@ -202,8 +205,95 @@ trix.propx(iter([1,2,3])).each(lambda p: p.output(p.v))
 ```
 
 
+###### select()
 
-# under construction... more to come!
+Create a new propx object by selecting "this" propiter's items, 
+potentially altering each.
+
+```python3
+import trix
+p = trix.propx(iter([1,2,3]))
+q = p.select(lambda o: o.set(o.v * 9))
+p.o
+q.o
+```
+
+It's important to note here that while object `p` is a propiter, the
+result of selection will be a `proplist` object in this case. The
+select method builds a list which contains a list of selected results.
+
+This means the `o` values of each will be of different types. While
+`propiter.o` returns an iterator, `proplist.o` will return a list.
+
+
+###### grid
+
+Display object as a grid. (See `fmt.Grid`).
+
+```python3
+import trix
+trix.propx([[1,2],[3,4]]).grid()
+
+```
+
+
+###### list
+
+Display object as a list. (See `fmt.List`).
+
+```python3
+import trix
+trix.propx([1,2,3]).list()
+
+```
+
+###### table
+
+Display object data in tabular format. Specify table width using the
+`f` keyword argument. (See `fmt.Table`).
+
+```python3
+import trix
+trix.propx([1,2,3,4,5]).table(w=3)
+
+```
+
+
+
+##### filters
+
+The remaining propiter methods cover functions from itertools and a
+few other useful filtering/selection functions.
+
+The `map` and `zip` methods require calling conventions of python3,
+regardless of whether you're using python 2.7 or 3.x, so as to insure
+consistency in code and (more importantly) behavior across the 
+supported python versions.
+
+The remaining methods cover a selection of useful itertools functions.
+Each requires either a set of arguments consistent with the required
+arguments of the itertools function of matching name. However, the
+argument order for propiter may not match that of the corresponding
+itertools functions: The `propiter` filter methods always require that
+the callable or value required by the corresponding itertools function
+come first. Any iterable argument required by the corresponding itertools
+function will default to `self.o`, so in most cases only a callable is
+needed as the argument. Of course, certain of the itertools functions
+require other argument types.
+
+
+Available itertools functions are:
+    map, zip, filter, filterfalse, chain, cycle, dropwhile,
+    permutations, starmap, and takewhile.
+    
+When running python3, the `itertools.accumulate` is also availabe.
+
+Other filtering methods (not of itertools) include:
+
+    fnmatch and fnmatchcase
+
+See python's itertools and fnmatch module documentation for more
+information.
 
 
 
