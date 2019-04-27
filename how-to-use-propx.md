@@ -32,6 +32,16 @@ Currently, the following propx types exist:
  * propdict - covers a few (very few) dict methods
 
 
+Here's the inheritance hierarchy:
+
+    propbase
+     |_propiter
+        |_propdict
+        |_propseq
+           |_propstr
+           |_proplist
+              |_propgrid
+
 
 #### propbase
 
