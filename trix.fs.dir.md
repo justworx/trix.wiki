@@ -79,6 +79,9 @@ Pass kwarg "lines" to specify the number of lines (default: 9)
 ```python3
 from trix.fs.dir import *
 
+d = Dir('trix')
+d.head("__init__.py").display()
+
 ```
 
 
@@ -162,9 +165,9 @@ Walk the directory path yielding results as specified by the
 `query` argument.
 
 Valid results are yielded as a dict containing:
- - d  : current dir path;
- - dd : list of directories in `d`;
- - ff : list of files in `d`;
+ - dir  : current dir path;
+ - dirs : list of directories in `d`;
+ - files : list of files in `d`;
 
 Result set depends on the value of `query`:
  * When `query` is None, all file system objects contained in the
@@ -190,7 +193,9 @@ When called as though it were a method, this property returns
 a list of lists - the items in this directory.
 
 ```
-dir_list = trix.list()
+import trix
+trix.path().list()  # returns list of directory items
+
 ```
 
 When called as a property, it returns a propgrid object that
@@ -198,6 +203,7 @@ features additional properties and methods for manipulating and
 displaying data from the directory listing.
 
 ```
+import trix
 plist = trix.path(trix.innerfpath()).list
 plist.grid()
 ```
@@ -223,5 +229,14 @@ directory listing. See `help(Dir().ls)` for more options.
 
 Return proplist containing the fullpath of each item in this
 directory.
+
+```python3
+import trix
+trix.path(trix.innerfpath()).paths()
+trix.path(trix.innerfpath()).paths.list()
+
+```
+
+
 
 
