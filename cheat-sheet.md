@@ -67,6 +67,9 @@ threaded via `trix.start()`, which is typically intended to handle
 some long-running calculations without causing delays in the main
 thread.
 
+[How to use Runner](/how-to-use-runner.md)
+
+
 
 ###### starts
 
@@ -84,13 +87,43 @@ simply closes the connection for "passive" objects.
 
 #### propx
 
-The propx set of classes include both properties and methods, each of which may return an normal object or another propx object. In cases where another propx object is returned, dot-notation may be used to call methods of that object. In cases where the return value must be an object that is not a propx object, but simply a scalar, list, dict, or a more complex object (such as a Scanner, Cursor, etc...), or even None (such as with display methods), the method is referred to as "terminal". That is, no further "chaining" of one method to the next may be used.
+The propx set of classes include both properties and methods, each of 
+which may return an normal object or another propx object. In cases 
+where another propx object is returned, dot-notation may be used to 
+call methods of that object. In cases where the return value must be 
+an object that is not a propx object, but simply a scalar, list, dict, 
+or a more complex object (such as a Scanner, Cursor, etc...), or even 
+None (such as with display methods), the method is referred to as 
+"terminal". That is, no further "chaining" of one method to the next 
+may be used. Receiving the final result ends the possibility of
+further propx calls.
 
 ```python3
 import trix
 trix.npath().list     # returns a proplist object, so is not terminal
-trix.npath().list()   # returns the actual list object, so it's terminal
+trix.npath().list.o   # returns the actual list object. (terminal)
+trix.npath().list()   # returns the actual list object. (terminal)
 
 ```
 
+[How to use propx](https://github.com/justworx/trix/wiki/how-to-use-propx)
+
+
+
+#### fs
+
+The file system classes contain many common method names. Besides the
+shared features of the Path class (the root of `fs` class hierarchy),
+the function and naming of all file-access classes (File, Gzip, etc...)
+are named the same.
+
+ * read - reads file content
+ * write - writes file content
+ * reader - returns a stream `Reader` object
+ * writer - returns a stream `Writer` object
+
+Further, the move, rename, copy, etc... are common among all file and
+archive classes.
+
+[trix.fs](https://github.com/justworx/trix/wiki/trix.fs#trixfs)
 
