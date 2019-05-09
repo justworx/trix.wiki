@@ -26,7 +26,7 @@ Currently, the following propx types exist:
  * propiter - filters and other iteration-related methods
  * propseq  - pretty much just a propiter
  * propstr  - covers string-related methods, conversions
- * proplist - exactly just a propseq
+ * proplist - list-related features; join, unique, extend, merge;
  * propgrid - defined in proplist; represents a list of lists of
               equal length.
  * propdict - covers a few (very few) dict methods
@@ -41,10 +41,6 @@ Here's the inheritance hierarchy:
            |_propstr
            |_proplist
               |_propgrid
-
-
-
-
 
 
 
