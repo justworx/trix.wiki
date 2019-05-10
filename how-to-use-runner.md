@@ -133,10 +133,26 @@ False. Because `start()` was used to wrap the `run` loop in a thread,
 the `r.threaded` value began as True, too.
 
 When `stop()` was called, running (and, thus, threading) became False.
-The active state, however, was not affected. This means that a Runner
-may be stopped and then started again using the same set of files or
-connections (or whatever) that it used in the previous operational
-session.
+
+
+**** WRONG ***
+
+    THIS PORTION OF THE DOCUMENT NEEDS CORRECTION IMMEDIATELY!
+    ALSO: Look into the Runner code to see why the active state is not
+          set to False when the run loop terminates.
+
+The following statement is incorrect!
+    
+    The active state, however, was not affected. This means that a Runner
+    may be stopped and then started again using the same set of files or
+    connections (or whatever) that it used in the previous operational
+    session.
+    
+Once stop() is called, the run() loop exits and anything left `open` will
+fall out of existence. There's no way to keep connections open at that point.
+
+**** /WRONG **** 
+
 
 
 #### Overriding Runner methods
