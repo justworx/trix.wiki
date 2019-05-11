@@ -7,7 +7,7 @@ and includes a rich set of convenient management and informational
 properties and methods.
 
 The `Runner` class may be run as-is, but it will perform no task that
-way. The use of `Runner` consists of overriding it's `io` method (and
+way. The use of `Runner` consists in overriding it's `io` method (and
 potentially other methods, depending on the requirements of the task
 to be performed).
 
@@ -19,12 +19,12 @@ from trix.util.runner import *
 
 class HelloForever(Runner):
   def io(self):
-    print("Hello!")
+    self.output("Hello!")
 
 hf = HelloForever(sleep=1)
 hf.start()
 
-print ("Ctrl-d to exit")
+self.output ("Ctrl-d to exit")
 
 ```
 
@@ -33,8 +33,8 @@ print ("Ctrl-d to exit")
 
 The `Runner` class isn't really intended to be used, as shown above,
 in the interpreter. Rather, it's intended to be used as part of a
-multitasking application that can be controlled in one or more of a
-variety of methods.
+multitasking application that can be controlled in one of several
+ways.
 
 In the example above, the only practical way to exit the `run()` loop 
 started in a thread by the `start()` method is to exit the interpreter
@@ -63,15 +63,26 @@ consists of the following five core methods:
 	* stop  - Stop the run method from calling `io()`.
 	* close - Handle cleanup. Eg., close any connections/files
 
+To create a meaningful runner, the `io()` absoultely must be replaced
+to fulfill the runner's purpose. If any files, connections, or other
+necessities are required, override the `open()` method, which will be
+called as necessary, and `close()` method to handle any cleanup that
+may be required after the run loop stops.
 
-To provide clarity regarding the following example, the following
+
+To provide clarity regarding this document's examples, the following
 methods should also be described here:
 
-  * start   - starts the `run()` method in a thread
-  * active  - (property) returns True after `open()` has been called,
-              or False after `close()` has been called.
-  * running - (property) returns True after `run()` (or `start()`) has
-              been called.
+  * start    - starts the `run()` method in a thread
+  * active   - (property) returns True after `open()` has been called,
+               or False after `close()` has been called.
+  * running  - (property) returns True after `run()` (or `start()`) 
+               has been called.
+  * threaded - (property) returns True if the `run()` loop was started
+               in a thread.
+  * output   - alwasy use the `output()` method when your Runner needs
+               to print results directly to the terminal or python
+               interpreter.
 
 
 #### Exploring properties and methods
@@ -112,16 +123,6 @@ r.active     # False
 r.running    # False
 r.threaded   # False
 
-r.open()     # open manually
-r.active     # True
-r.running    # False
-r.threaded   # False
-
-r.close()    # open manually
-r.active     # False
-r.running    # False
-r.threaded   # False
-
 ```
 
 In the example above you can see that a newly created `Runner` object
@@ -133,33 +134,16 @@ False. Because `start()` was used to wrap the `run` loop in a thread,
 the `r.threaded` value began as True, too.
 
 When `stop()` was called, running (and, thus, threading) became False.
-
-
-**** WRONG ***
-
-    THIS PORTION OF THE DOCUMENT NEEDS CORRECTION IMMEDIATELY!
-    ALSO: Look into the Runner code to see why the active state is not
-          set to False when the run loop terminates.
-
-The following statement is incorrect!
-    
-    The active state, however, was not affected. This means that a Runner
-    may be stopped and then started again using the same set of files or
-    connections (or whatever) that it used in the previous operational
-    session.
-    
-Once stop() is called, the run() loop exits and anything left `open` will
-fall out of existence. There's no way to keep connections open at that point.
-
-**** /WRONG **** 
+The `close()` method is also called, so `active` also becomes False.
 
 
 
 #### Overriding Runner methods
 
-Here's another sample to demonstrate that. In this one, we'll create
-a Runner subclass that bumps the value of an integer every 1/10th of
-a second.
+Here's a sammple to demonstrate a very simple use of the `open` method
+and how it is overridden to prepare for operation. In this one, we
+create a Runner subclass that bumps the value of an integer every 
+1/10th of a second.
 
 ```python3
 
@@ -185,6 +169,10 @@ rs.shutdown()   # the shutdown() method calls stop() and close().
 
 ```
 
+Here, the `open()` method prepares for the activity at hand simply by
+declaring an object member variable to hold the integer that is to be
+updated and displayed every pass through the `io()` method.
+
 
 
 #### Echo client
@@ -197,8 +185,9 @@ echo server defined in `trix.data.Server`.
 from trix.util.runner import *
 
 class SimpleEchoClient(Runner):
-  def __init__(self, url):
-    Runner.__init__(self)
+  def __init__(self, url, **k):
+    Runner.__init__(self, **k)
+    k.setdefault('encoding', DEF_ENCODE)
     self.url = url
     self.con = None
   
@@ -213,57 +202,141 @@ class SimpleEchoClient(Runner):
     if intext:
       self.output(intext)
 
-server = trix.ncreate('net.server.Server', 9999)  # create server
-server.start()                                    # start server
+server = trix.ncreate('net.server.Server', 9999)     # create server
+server.start()                                       # start server
 
-client = SimpleEchoClient(9999).starts()          # start client
+e = 'utf_8'
+client = SimpleEchoClient(9999, encoding=e).starts() # start client
 
-client.con.write("Hello, World!")                 # send data
+client.con.write("Hello, World!")                    # send data
+
+```
+
+If all is well, "Hello, World!" should be echoed by the server and
+printed to the terminal.
+
+
+
+#### Using `output`, `pause`, and `resume`
+
+Notice in the `SimpleEchoClient` example, above, the use of the 
+`output()` method to print text to the terminal. It's important to
+develop the habit of using `output()` to display text to the terminal
+because the `Runner` class (being based on `trix.util.Output`) may
+be "paused", which causes text to be buffered until the `resume` 
+method is called.
+
+Runner's pause/resume capability allows switching between the output
+from multiple runner-based classes.
+
+```python3
+
+import random
+from trix.util.runner import *
+
+class TimePrinter(Runner):
+	def io(self):
+		self.output(str(time.time()))
+
+class RandPrinter(Runner):
+	def io(self):
+		self.output(str(random.randint(0,999999)))
+
+tp = TimePrinter(sleep=1)
+rp = RandPrinter(sleep=2)
+
+tp.start()
+rp.start()
+
+time.sleep(5) # let the above go on a short while...
+tp.pause()    # ...then pause printing of times
+
+time.sleep(5) # let rp do it's thing...
+rp.pause()    # then hold them both back a bit...
+
+time.sleep(5) #  now let them both run a bit...
+
+tp.resume()   # get final data from tp
+rp.resume()   # get final data from rp
+
+time.sleep(1) # give them both a second to output their 
+              # final data...
+              
+tp.shutdown() # ...then shutdown both 
+rp.shutdown() 
+
+```
+
+This example is a bit muddled and may be difficult to understand, but
+forge ahead. The next section's example will make the use of pause and
+resume more clear.
+
+
+
+#### global pause
+
+The Runner superclass `Output` provides potentially useful pause and
+resume features, but calling `pause()` and `resume()` directly is not
+really a useful feature on its own. The use of `pause` and `resume`
+will, in practice, typically be all about switching between the output
+of Runner-controlled threads on demand. That means, viewing the output
+of one runner at a time, which means no more than one runner with
+active output at any given time. 
+
+The `Runner` superclass, `Output`, provides a set of global pause
+control classmethods which can alter the pause state for all `Runner` 
+objects simultaneously.
+
+
+```python3
+
+import random
+from trix.util.runner import *
+
+class TimePrinter(Runner):
+	def io(self):
+		self.output(str(time.time()))
+
+class RandPrinter(Runner):
+	def io(self):
+		self.output(str(random.randint(0,999999)))
+
+tp = TimePrinter(sleep=1)
+rp = RandPrinter(sleep=2)
+
+Output.pause()
+
+tp.start()
+rp.start()
+time.sleep(9)
+
+print("TimePrinter:")
+tp.flushbuffer()
+
+print("RandPrinter:")
+rp.flushbuffer()      # print everything that's been buffered so far
+
+
+time.sleep(5)         # build up some new buffer data
+tp.buffer.read()      # read what's been written
+
+time.sleep(3)
+rp.buffer.read()
+
+
+time.sleep(5)
+tp.drain()     # read and return all time data as text
+rp.drain()     # read and return all randoms as text
+
+tp.shutdown()
+rp.shutdown()
 
 ```
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #### signal handlers
-
-The Runner superclass Output provides potentially useful pause/resume
-features for output. If I mess up on any of the examples above, it's
-could cause the Ctrl-C (or other key combos) to flake out, preventing
-the KeyboardInterrupt (for example) from stopping the run loop.
-
-When this happens, I usually try (and fail) to stop the process using
-Ctrl-d, then I just close the terminal window and try to debug the
-problem. I sincerely hope this doesn't happen to you, but... knowing 
-my track record, it very well might.
-
-I'll make a serious effort to have all such bugs eradicated by the
-final draft. However, that's still years away so - until then - please
-be patient with me :)
-
-
-
-
-
 
 
 
