@@ -338,8 +338,8 @@ display it.
 from trix.util.runner import *
 
 class TimePrinter(Runner):
-	def io(self):
-		self.output(str(time.time()))
+  def io(self):
+    self.output(str(time.time()))
 
 tp = TimePrinter(sleep=1)
 tp.pause()    # start out with the printing of times paused
@@ -451,7 +451,7 @@ Hopefully after 10 hours uninterrupted sleep, I'll see the solution.
 
 
 
-# HOLD! 
+# HOLD SOME MORE! 
 
 Here's some documentation I want to keep on tap as it might (maybe)
 be useful in the near (or far) future.
@@ -552,12 +552,12 @@ import random
 from trix.util.runner import *
 
 class TimePrinter(Runner):
-	def io(self):
-		self.output(str(time.time()))
+  def io(self):
+    self.output(str(time.time()))
 
 class RandPrinter(Runner):
-	def io(self):
-		self.output(str(random.randint(0,999999)))
+  def io(self):
+    self.output(str(random.randint(0,999999)))
 
 tp = TimePrinter(sleep=1)
 rp = RandPrinter(sleep=2)
@@ -647,11 +647,11 @@ trix.util `Output` class.
 from trix.util.runner import *
 
 class LPrint(Runner):
-	def __init__(self, letter, **k):
-		Runner.__init__(self, **k)
-		self.L = letter[:1]
-	def io(self):
-		self.output(self.L)
+  def __init__(self, letter, **k):
+    Runner.__init__(self, **k)
+    self.L = letter[:1]
+  def io(self):
+    self.output(self.L)
 
 a = LPrint('A', sleep=1)
 b = LPrint('B', sleep=1)
@@ -697,38 +697,38 @@ c.pause()
 >>> tp.console()
 ```
 
-#
-# CONSOLE
-#  
-#  -- THIS CLASS IS UNDER CONSTRUCTION! EXPECT CHANGES. --
-#  
-#  * Entered text will be sent to the target stream.
-#  * Prefix Console commands with the forward-slash "/" 
-#    character. Eg., "/exit", "/debug True", etc...
-#  * Commands prefixed with an exclamation point "!" character
-#    are directed to the 'wrapped' object..
-#  * Ctrl-c to exit.
-#  
-> !start
-> !running
-True
-> !name
-Runner-140413720332096
-> !flushbuffer
-1557634889.9960902
-1557634890.9975083
-1557634891.9989598
-1557634893.000414
-1557634894.0018642
-1557634895.0033422
-1557634896.00483
-1557634897.006291
-1557634898.0075612
-1557634899.0090458
-1557634900.0105267
-1557634901.0119827
-1557634902.0134623
-
+    #
+    # CONSOLE
+    #  
+    #  -- THIS CLASS IS UNDER CONSTRUCTION! EXPECT CHANGES. --
+    #  
+    #  * Entered text will be sent to the target stream.
+    #  * Prefix Console commands with the forward-slash "/" 
+    #    character. Eg., "/exit", "/debug True", etc...
+    #  * Commands prefixed with an exclamation point "!" character
+    #    are directed to the 'wrapped' object..
+    #  * Ctrl-c to exit.
+    #  
+    > !start
+    > !running
+    True
+    > !name
+    Runner-140413720332096
+    > !flushbuffer
+    1557634889.9960902
+    1557634890.9975083
+    1557634891.9989598
+    1557634893.000414
+    1557634894.0018642
+    1557634895.0033422
+    1557634896.00483
+    1557634897.006291
+    1557634898.0075612
+    1557634899.0090458
+    1557634900.0105267
+    1557634901.0119827
+    1557634902.0134623
+    
 
 
 So... 
