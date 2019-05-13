@@ -643,6 +643,7 @@ Like `process`, but pass the inner path instead of full path.
 
 
 ```python3
+
 import trix
 p = trix.nprocess('net.server.Server', 9999).launch('run')
 p.writeline('ping')
@@ -652,11 +653,29 @@ p.readline()
 p.readline()
 
 p.stop()
+
 ```
 
 
 
+##### wait classmethod
 
+    @classmethod
+		def wait (cls, timeout=1, fn=None, **k):
+
+Wait up to `timeout` seconds for `fn` to return True.
+
+Pass float `timeout` (default: 0.1 second) and, optionally, a 
+callable that returns True when any conditions being waited for 
+are fulfilled.
+
+Raise `trix.WaitTimeout` exception if timeout span is exceeded.
+
+```python3
+trix.wait(99, lambda: True)
+trix.wait(0.2) # <class 'trix.WaitTimeout'>
+
+```
 
 
 
@@ -682,6 +701,10 @@ For reference:
  * [`trix.util.propx`](trix.util#propx)
  * [How to use propx](how-to-use-propx)
  * [How to use dbgrid](how-to-use-dbgrid)
+
+
+
+
 
 
 
