@@ -32,8 +32,8 @@ In the code example above, `Runner` serves as the base for a class
 that prints the word "Hello!" about once per second for as long as 
 it's running. The things to notice the example are:
 
- * that the `io()` method is replaced to implement the goals of the
-   `HelloForever` class
+ * That the `io()` method is replaced to implement the goals of the
+   `HelloForever` class (that is, the printing of "Hello!")
  * That the `start()` method is used to run a HelloForever instance
    in a new thread.
  * That stopping a Runner once it's started is not as simple as 
@@ -46,14 +46,14 @@ it's running. The things to notice the example are:
 
 So it turns out the above is a great example of how NOT to use Runner.
 
-The `Runner` class isn't typically intended to be used, as above, to
+The `Runner` class isn't really intended to be used, as above, to
 produce text in the interpreter. Rather, it's intended to be used 
 mainly as part of a multitasking application that does it's work in  
 the background.
 
 Use of `Runner` output mechanisms must be carefully controlled, as
 printing content to the terminal where multiple runners are working
-simultaneously would cause (to say the least) confusing reading.
+simultaneously would result in some pretty confusing reading.
 
 Further, in the example above, the only practical way to exit the 
 `run()` loop started in a thread by the `start()` method is to exit 
@@ -61,8 +61,8 @@ the interpreter by using the Ctrl-d key combination (or, possibly, to
 type `hf.stop()` *really* fast.)
 
 These issues and others mean the `Runner` class requires careful
-handling. However, once you understand the rules, the `Runner` class
-is a powerful tool and quite easy to use.
+handling, but once you understand the rules the `Runner` class becomes
+a powerful tool and quite easy to use.
 
 The point to take from this is mostly that the example above (and many
 of the examples presented below) are designed to relay an understanding
@@ -130,7 +130,7 @@ required after the run loop stops.
 
 
 
-###### convenience methods/properties
+###### Utility methods/properties
 
 To provide clarity regarding this document's examples, the following
 methods should also be described at this time:
@@ -283,7 +283,10 @@ class SimpleEchoClient(Runner):
     self.con = None
   
   def open(self):
-    self.con = trix.ncreate('net.connect.Connect', self.url)
+    if not self.con:
+      with thread.allocate_lock():
+        self.con = trix.ncreate('net.connect.Connect', self.url)
+      Runner.open(self)
   
   def close(self):
     self.con = None
@@ -296,10 +299,11 @@ class SimpleEchoClient(Runner):
 server = trix.ncreate('net.server.Server', 9999)     # create server
 server.start()                                       # start server
 
-e = 'utf_8'
-client = SimpleEchoClient(9999, encoding=e).starts() # start client
 
-time.sleep(0.1) # <---------  give client some time to "fire up"
+
+e = 'utf_8'
+client = SimpleEchoClient(9999, encoding=e)
+client.starts().wait(1) # start client
 
 client.con.write("Hello, World!")                    # send data
 
@@ -347,12 +351,14 @@ tp.pause()    # start out with the printing of times paused
 tp.start()    # start the runner (remember: with paused output)
 time.sleep(3) # let the lack of display go on a short while...
 
-tp.resume()   # now observe what happens on resume...
-              # several time values should appear
+tp.resume()   # now observe what happens on resume... the time values
+              # that had been blocked instantly appear after a call
+              # to `resume()`.
 
-time.sleep(3) # ...three more seconds pass in a resumed state...
+time.sleep(3) # three more seconds pass in a resumed state, and new 
+              # values appear at a rate of about one per second
               
-tp.shutdown() # ...then shutdown 
+tp.shutdown() # ...then shutdown.
 
 ```
 
@@ -371,69 +377,13 @@ resume more clear.
 
 
 
+----------------------------------------------------------------------
 
 
 
-# CRAP.
+#### current problem
 
-Blockage online.
-
-
-
-
-
-
-
-
-
-
-
-
-# HOLD
-
-At this point, `Runner` documentation must be put on hold while a 
-solutions to some newly discovered potential problems are developed.
-
-Anything appearing after this point is experimental, theoretical,
-potentially temporary, and subject to sweeping changes.
-
-In fact, Runner may need to be totally rewritten - again - with an
-as-yet-undiscovered completely new theory of operation. That's fine.
-I can do it.
-
-I'd rather not though.
-
-Let's go over the problems.
-
-
-
-
-#### here's problem number 1
-
-The use of Ctrl-s may result in:
-
-    Fatal Python error: could not acquire lock for 
-    <_io.BufferedWriter name='<stdout>'> at interpreter shutdown, 
-    possibly due to daemon threads
-
-It's problem number 1 because I have no idea what it means or how to
-figure out what it means - let alone how to address it.
-
-Then again, it may not actually need to be addressed - I may have just
-exited the interpreter as a result of stumbling fingers directly after
-(again due to stumpling fingers) hitting Ctrl-s.
-
-We'll see. ATM i'm just trying to document this while it's fresh in
-my mind.
-
-
-
-
-#### here's problem 2
-
-Problem 2 is much easier to address.
-
-The problem is that I want there to be a way to "bless" a given 
+I want there to be a way to "bless" a given 
 Runner so that its output is printed immediately, and, further, a 
 way to switch the "blessing" from one Runner to another as required.
 
@@ -598,8 +548,8 @@ been passed to the `output()` method (which Runner inherits from the
 trix.util `Output` class.
 
  * output      - When the Runner is not in a pause state, calling 
-                `output()` will cause buffered data to be printed 
-                immediately.
+                 `output()` will cause buffered data to be printed 
+                 immediately.
                 
                  When paused, data is buffered until the pause state 
                  is ended. At the end of each pause state (that is, 
@@ -680,8 +630,22 @@ c.pause()
 
 
 
-
 #### console
+
+
+
+from trix.util.runner import *
+
+class TimePrinter(Runner):
+    def io(self):
+        self.output(str(time.time()))
+
+tp = TimePrinter(sleep=1)
+tp.pause()    # start out with the printing of times paused
+
+tp.console()
+
+
 
 ```
 >>> 
