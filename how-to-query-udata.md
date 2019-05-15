@@ -125,7 +125,7 @@ the charinfo object to determine whether the current character is to
 be selected for the final results. In such cases, you must use the
 charinfo object's properties to determine whether to select.
 
-    udata.query(where=lambda ci: ci.PROPERTY = SELECTION_CRITERIA)
+    udata.query(where=lambda ci: ci.PROPERTY = SELECTION_CRITERION ...)
 
 The udata.query method calls the "where" lambda once for each
 character in the query. Only those characters for which the callback
@@ -185,7 +185,7 @@ The full list of charinfo properties is:
 ###### Aliases
 
 Aliases are intended for use in scanquery and in lambdas where space
-is tight. They
+is tight. The set includes:
 
     bidi : Alias for unicodedata.bidirectional.
     cat  : Alias for unicodedata.category.
